@@ -14,6 +14,49 @@ Verified on the Conan Exiles **Enhanced Dev Kit**, UE `5.6.1-366792 (++exiles+re
 > generating Blueprint graphs as T3D you paste once. ExileForge stays focused on headless
 > DataTable-override mods.
 
+| Item | Value |
+|---|---|
+| Version | 0.1.0 |
+| Release notes | [RELEASENOTES.md](RELEASENOTES.md) |
+
+---
+
+## How it works (diagrams)
+
+The editable draw.io file is `docs/diagrams/exileforge-architecture.drawio` (three pages). Sources and the build
+script are in `docs/diagrams/`.
+
+### 1. Components
+
+You run one PowerShell script. It starts three Dev Kit tools: the headless editor (which runs `ef_editor.py`), the
+Dev Kit's own Python (which runs `ef_levels.py`), and `RunUAT BuildMod`. They share a work folder of CSV files and the
+mod folder inside the Dev Kit. The result is one `.pak` file.
+
+![Components of ExileForge](docs/diagrams/1-components.png)
+
+### 2. Logical flow
+
+![Logical flow of ExileForge](docs/diagrams/2-logical-flow.png)
+
+1. You run `exileforge.ps1` with `-DevKit`, `-Mod` and `-Cap`.
+2. The script checks that the editor, the project file and `RunUAT.bat` exist in the Dev Kit.
+3. If one is missing, it stops with an error.
+4. It creates the mod folder and `modinfo.json`, only if `modinfo.json` is not there yet.
+5. The editor runs `ef_editor.py` in `dump` mode and writes the three vanilla progression tables as CSV.
+6. `ef_levels.py` extends the rows up to the cap and writes `*.ext.csv` files.
+7. The editor runs `ef_editor.py` in `override` mode. It restores the core tables to vanilla, copies them into the mod and fills them from the extended CSV.
+8. The script writes `CookInfo.ini`, which lists the three tables.
+9. `RunUAT BuildMod` cooks and packs the mod, and the `.pak` appears under `UE4\Saved\Mods\<Mod>\Output`.
+10. Any step that returns a non-zero exit code stops the script with an error.
+
+### 3. Physical deployment
+
+Everything runs on one Windows PC that has the Conan Dev Kit. The CSV work folder is `%TEMP%\exileforge\<Mod>` unless
+you pass `-WorkDir`. Copying the `.pak` to the server and to the game client is a manual step (see section 7). No code
+in this repo does it, so the diagram shows it as copied by hand.
+
+![Physical deployment of ExileForge](docs/diagrams/3-physical-deployment.png)
+
 ---
 
 ## What you need (prerequisites)
