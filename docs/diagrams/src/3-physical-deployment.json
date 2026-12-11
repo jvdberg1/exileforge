@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {"title": "3. Physical deployment", "subtitle": ""},
+  "legend": {"platform": "PowerShell script", "partner": "Conan Dev Kit process", "neutral": "Folder on this PC", "external": "Copied by hand (see README)"},
+  "components": [
+    {"id": "ps1", "type": "platform", "icon": "terminal", "label": "exileforge.ps1", "sublabel": "PowerShell session", "pos": [40, 340], "size": [200, 100]},
+    {"id": "editor", "type": "partner", "icon": "desktop", "label": "UnrealEditor-Cmd.exe", "sublabel": "runs ef_editor.py", "pos": [380, 100], "size": [200, 100]},
+    {"id": "py", "type": "partner", "icon": "python", "label": "Dev Kit python.exe", "sublabel": "runs ef_levels.py", "pos": [380, 340], "size": [200, 100]},
+    {"id": "uat", "type": "partner", "icon": "pipeline", "label": "RunUAT.bat", "sublabel": "BuildMod", "pos": [380, 580], "size": [200, 100]},
+    {"id": "mod", "type": "neutral", "icon": "file", "label": "UE4\\Content\\Mods\\Mod", "sublabel": "override tables", "pos": [720, 100], "size": [200, 100]},
+    {"id": "work", "type": "neutral", "icon": "csv", "label": "TEMP\\exileforge\\Mod", "sublabel": "CSV work folder", "pos": [720, 340], "size": [200, 100]},
+    {"id": "pak", "type": "neutral", "icon": "file", "label": "UE4\\Saved\\Mods\\Mod", "sublabel": "Output .pak", "pos": [720, 580], "size": [200, 100]},
+    {"id": "srv", "type": "external", "icon": "server", "label": "Server Mods folder", "sublabel": "plus modlist.txt", "pos": [1100, 500], "size": [200, 100]},
+    {"id": "cli", "type": "external", "icon": "laptop", "label": "Game client Mods folder", "sublabel": "enable in Mods menu", "pos": [1100, 660], "size": [200, 100]}
+  ],
+  "boundaries": [
+    {"kind": "region", "label": "Windows PC with the Conan Dev Kit", "wraps": ["ps1", "editor", "py", "uat", "mod", "work", "pak"]}
+  ],
+  "connections": [
+    {"from": "ps1", "to": "editor", "label": "starts", "fromSide": "top", "toSide": "left", "labelAt": 0.8},
+    {"from": "ps1", "to": "py", "label": "starts", "fromSide": "right", "toSide": "left", "variant": "emphasis"},
+    {"from": "ps1", "to": "uat", "label": "starts", "fromSide": "bottom", "toSide": "left", "labelAt": 0.8},
+    {"from": "editor", "to": "mod", "label": "override tables", "fromSide": "right", "toSide": "left"},
+    {"from": "py", "to": "work", "label": "extended CSV", "fromSide": "right", "toSide": "left"},
+    {"from": "uat", "to": "pak", "label": "writes .pak", "fromSide": "right", "toSide": "left", "variant": "emphasis"},
+    {"from": "pak", "to": "srv", "label": "copy", "fromSide": "right", "toSide": "left", "labelAt": 0.8},
+    {"from": "pak", "to": "cli", "label": "copy", "fromSide": "right", "toSide": "left", "labelAt": 0.8}
+  ]
+}

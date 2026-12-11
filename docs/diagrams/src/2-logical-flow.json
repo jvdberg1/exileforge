@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {"title": "2. Logical flow: one command builds the mod", "subtitle": ""},
+  "legend": {"channel": "You", "platform": "PowerShell step", "scheme": "Python step", "partner": "Dev Kit build step", "neutral": "Result file", "risk": "Stops with an error"},
+  "components": [
+    {"id": "you", "type": "channel", "icon": "user", "label": "You", "sublabel": "-DevKit -Mod -Cap", "pos": [40, 80], "size": [200, 100]},
+    {"id": "check", "type": "platform", "icon": "search", "label": "Check Dev Kit paths", "sublabel": "editor, project, RunUAT", "pos": [380, 80], "size": [220, 100]},
+    {"id": "scaf", "type": "platform", "icon": "file", "label": "Create mod folder", "sublabel": "only if modinfo.json is missing", "pos": [740, 80], "size": [220, 100]},
+    {"id": "dump", "type": "scheme", "icon": "python", "label": "Dump vanilla tables", "sublabel": "editor, mode dump", "pos": [1100, 80], "size": [220, 100]},
+    {"id": "err", "type": "risk", "icon": "alert", "label": "Stop with error", "sublabel": "script throws", "pos": [40, 300], "size": [200, 100]},
+    {"id": "cook", "type": "partner", "icon": "pipeline", "label": "Cook and pack", "sublabel": "RunUAT BuildMod", "pos": [380, 520], "size": [220, 100]},
+    {"id": "cookinfo", "type": "platform", "icon": "txt", "label": "Write CookInfo.ini", "sublabel": "three tables", "pos": [380, 300], "size": [220, 100]},
+    {"id": "over", "type": "scheme", "icon": "python", "label": "Write override tables", "sublabel": "editor, mode override", "pos": [740, 300], "size": [220, 100]},
+    {"id": "ext", "type": "scheme", "icon": "python", "label": "Extend rows to the cap", "sublabel": "ef_levels.py", "pos": [1100, 300], "size": [220, 100]},
+    {"id": "pak", "type": "neutral", "icon": "file", "label": "Mod .pak", "sublabel": "Saved\\Mods\\Mod\\Output", "pos": [740, 520], "size": [220, 100]}
+  ],
+  "connections": [
+    {"from": "you", "to": "check", "label": "1 Run", "fromSide": "right", "toSide": "left", "variant": "emphasis"},
+    {"from": "check", "to": "scaf", "label": "2 Found", "fromSide": "right", "toSide": "left", "variant": "emphasis"},
+    {"from": "check", "to": "err", "label": "3 Missing", "fromSide": "bottom", "toSide": "top", "fromPoint": [0.15, 1], "toPoint": [0.5, 0]},
+    {"from": "scaf", "to": "dump", "label": "4 Mod ready", "fromSide": "right", "toSide": "left", "variant": "emphasis"},
+    {"from": "dump", "to": "ext", "label": "5 Vanilla CSV", "fromSide": "bottom", "toSide": "top", "variant": "emphasis"},
+    {"from": "ext", "to": "over", "label": "6 Extended CSV", "fromSide": "left", "toSide": "right", "variant": "emphasis"},
+    {"from": "over", "to": "cookinfo", "label": "7 Tables in mod", "fromSide": "left", "toSide": "right", "variant": "emphasis"},
+    {"from": "cookinfo", "to": "cook", "label": "8 Asset list", "fromSide": "bottom", "toSide": "top", "variant": "emphasis"},
+    {"from": "cook", "to": "pak", "label": "9 Pak written", "fromSide": "right", "toSide": "left", "variant": "emphasis"},
+    {"from": "cook", "to": "err", "label": "10 Step fails", "fromSide": "left", "toSide": "bottom", "toPoint": [0.5, 1]}
+  ]
+}

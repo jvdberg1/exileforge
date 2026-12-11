@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {"title": "1. Components", "subtitle": ""},
+  "legend": {"channel": "You", "platform": "PowerShell orchestrator", "scheme": "Python script in this repo", "partner": "Conan Dev Kit tool", "neutral": "Files on disk"},
+  "components": [
+    {"id": "you", "type": "channel", "icon": "user", "label": "You", "sublabel": "PowerShell window", "pos": [40, 300], "size": [200, 100]},
+    {"id": "ps1", "type": "platform", "icon": "terminal", "label": "exileforge.ps1", "sublabel": "runs every step", "pos": [380, 300], "size": [200, 100]},
+    {"id": "editor", "type": "partner", "icon": "desktop", "label": "UnrealEditor-Cmd", "sublabel": "headless editor", "pos": [720, 80], "size": [200, 100]},
+    {"id": "levels", "type": "scheme", "icon": "python", "label": "ef_levels.py", "sublabel": "extends the rows", "pos": [720, 300], "size": [200, 100]},
+    {"id": "uat", "type": "partner", "icon": "pipeline", "label": "RunUAT BuildMod", "sublabel": "cook and pack", "pos": [720, 520], "size": [200, 100]},
+    {"id": "efed", "type": "scheme", "icon": "python", "label": "ef_editor.py", "sublabel": "dump and override", "pos": [1060, 80], "size": [200, 100]},
+    {"id": "work", "type": "neutral", "icon": "csv", "label": "Work folder", "sublabel": "CSV tables", "pos": [1060, 300], "size": [200, 100]},
+    {"id": "mod", "type": "neutral", "icon": "file", "label": "Mod folder", "sublabel": "in the Dev Kit", "pos": [1400, 300], "size": [200, 100]},
+    {"id": "pak", "type": "neutral", "icon": "file", "label": "Mod .pak", "sublabel": "the result", "pos": [720, 740], "size": [200, 100]}
+  ],
+  "connections": [
+    {"from": "you", "to": "ps1", "label": "runs", "fromSide": "right", "toSide": "left", "variant": "emphasis"},
+    {"from": "ps1", "to": "editor", "label": "starts", "fromSide": "top", "toSide": "left", "labelAt": 0.8},
+    {"from": "ps1", "to": "levels", "label": "starts", "fromSide": "right", "toSide": "left", "variant": "emphasis"},
+    {"from": "ps1", "to": "uat", "label": "starts", "fromSide": "bottom", "toSide": "left", "labelAt": 0.8},
+    {"from": "editor", "to": "efed", "label": "runs", "fromSide": "right", "toSide": "left"},
+    {"from": "efed", "to": "work", "label": "CSV", "fromSide": "bottom", "toSide": "top"},
+    {"from": "levels", "to": "work", "label": "extended CSV", "fromSide": "right", "toSide": "left"},
+    {"from": "efed", "to": "mod", "label": "override tables", "fromSide": "right", "toSide": "top", "labelAt": 0.5},
+    {"from": "mod", "to": "uat", "label": "asset list", "fromSide": "bottom", "toSide": "right", "labelAt": 0.5},
+    {"from": "uat", "to": "pak", "label": "writes", "fromSide": "bottom", "toSide": "top", "variant": "emphasis"}
+  ]
+}
